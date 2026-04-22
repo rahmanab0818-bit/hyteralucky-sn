@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hytera Lucky Serial Number</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#0d1b2a,#1b263b,#415a77);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:30px;
+}
+
+.container{
+    width:520px;
+    background:rgba(255,255,255,0.08);
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,0,0,.3);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+small{
+    color:#ddd;
+}
+
+input, button{
+    width:100%;
+    padding:14px;
+    margin-top:12px;
+    border:none;
+    border-radius:10px;
+    font-size:15px;
+}
+
+input{
+    background:white;
+}
+
+button{
+    background:#00c853;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#00b248;
+}
+
+.result{
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.success{ background:#1b5e20; }
+.fail{ background:#b71c1c; }
+.info{ background:#1565c0; }
+
+hr{
+    border:0;
+    border-top:1px solid rgba(255,255,255,.15);
+    margin:20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎁 Hytera Lucky Serial Number</h1>
+<small>Upload database SN Anda, lalu cek apakah serial number beruntung.</small>
+
+<hr>
+
+<h3>Upload Database SN (.txt)</h3>
+<input type="file" id="fileInput">
+<button onclick="loadDatabase()">UPLOAD DATABASE</button>
+
+<hr>
+
+<h3>Cek Serial Number</h3>
+<input type="text" id="snInput" placeholder="Masukkan Serial Number">
+<button onclick="cekSN()">CEK SEKARANG</button>
+
+<div id="hasil"></div>
+
+</div>
+
+<script>
+
+// =============================
+// SN PEMENANG SUDAH DITENTUKAN
+// GANTI SESUAI KEINGINAN ANDA
+// =============================
+const snPemenang = "SN123456";
+
+// database partner upload
+let databaseSN = [];
+
+// agar tidak dipakai berulang
+let sudahDicek = [];
+
+// upload database
+function loadDatabase(){
+
+    let file = document.getElementById("fileInput").files[0];
+
+    if(!file){
+        alert("Silakan pilih file database.");
+        return;
+    }
+
+    let reader = new FileReader();
+
+    reader.onload = function(e){
+
+        let isi = e.target.result;
+
+        databaseSN = isi.split(/\r?\n/)
+        .map(x => x.trim().toUpperCase())
+        .filter(x => x != "");
+
+        document.getElementById("hasil").innerHTML =
+        "✅ Database berhasil diupload (" + databaseSN.length + " SN)";
+        document.getElementById("hasil").className = "result info";
+    }
+
+    reader.readAsText(file);
+}
+
+// cek SN
+function cekSN(){
+
+    let input = document.getElementById("snInput").value.trim().toUpperCase();
+    let hasil = document.getElementById("hasil");
+
+    if(databaseSN.length == 0){
+        hasil.innerHTML = "⚠️ Upload database terlebih dahulu.";
+        hasil.className = "result fail";
+        return;
+    }
+
+    if(input == ""){
+        hasil.innerHTML = "⚠️ Masukkan serial number.";
+        hasil.className = "result fail";
+        return;
+    }
+
+    if(!databaseSN.includes(input)){
+        hasil.innerHTML = "❌ Serial Number tidak terdaftar pada database.";
+        hasil.className = "result fail";
+        return;
+    }
+
+    if(sudahDicek.includes(input)){
+        hasil.innerHTML = "⚠️ Serial Number sudah pernah dicek.";
+        hasil.className = "result fail";
+        return;
+    }
+
+    sudahDicek.push(input);
+
+    if(input === snPemenang){
+        hasil.innerHTML = "🎉 SELAMAT! Anda mendapatkan hadiah!";
+        hasil.className = "result success";
+    }else{
+        hasil.innerHTML = "😢 Maaf, Serial Number belum beruntung.";
+        hasil.className = "result fail";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
